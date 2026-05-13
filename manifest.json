@@ -1,0 +1,28 @@
+{
+    "name": "இது நம்ம கடை - Ethu Namma Kadai",
+    "short_name": "Namma Kadai",
+    "description": "Premium grocery shopping with farm-fresh vegetables, fruits, spices, oils, and daily needs delivered to your door.",
+    "start_url": "/ethunammakadai/",
+    "scope": "/ethunammakadai/",
+    "display": "standalone",
+    "background_color": "#0a0a0f",
+    "theme_color": "#6c5ce7",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "file.jpg",
+            "sizes": "192x192",
+            "type": "image/jpeg",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "file.jpg",
+            "sizes": "512x512",
+            "type": "image/jpeg",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["shopping", "food"],
+    "lang": "en",
+    "dir": "ltr"
+}

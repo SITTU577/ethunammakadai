@@ -2,8 +2,11 @@
 let allProducts = [];
 let currentCategory = 'All';
 let cart = [];
+let favorites = JSON.parse(localStorage.getItem('nk_favorites') || '[]');
+let orderHistory = JSON.parse(localStorage.getItem('nk_orderHistory') || '[]');
 let selectedProductForModal = null;
 let isAdmin = sessionStorage.getItem('isAdmin') === 'true';
+let deferredInstallPrompt = null;
 
 // DOM Elements
 const productsGrid = document.getElementById('productsGrid');
@@ -119,7 +122,9 @@ function renderProducts() {
     if (!allProducts.length) return;
     let filteredProducts = allProducts;
 
-    if (currentCategory !== 'All') {
+    if (currentCategory === 'Favorites') {
+        filteredProducts = filteredProducts.filter(p => favorites.includes(p.id));
+    } else if (currentCategory !== 'All') {
         filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
     }
 
@@ -150,6 +155,9 @@ function renderProducts() {
         <div class="product-card" style="animation:fadeUp 0.4s ${i * 0.03}s both">
             <div class="image-container">
                 <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x400/16161e/6c5ce7?text=${encodeURIComponent(product.english_name)}';">
+                <button class="favorite-btn ${favorites.includes(product.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${product.id})" aria-label="Toggle favorite">
+                    <i class="fa-${favorites.includes(product.id) ? 'solid' : 'regular'} fa-heart"></i>
+                </button>
             </div>
             <div class="product-category">${product.category}</div>
             <h3 class="product-title">${product.name}</h3>
@@ -437,6 +445,18 @@ function placeOrder() {
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     
+    // Save to order history
+    const order = {
+        id: Date.now(),
+        date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        items: cart.map(item => ({ name: item.name, unit: item.unit, quantity: item.quantity, price: item.price, id: item.id, packetSize: item.packetSize })),
+        total: total,
+        address: address
+    };
+    orderHistory.unshift(order);
+    if (orderHistory.length > 50) orderHistory = orderHistory.slice(0, 50);
+    localStorage.setItem('nk_orderHistory', JSON.stringify(orderHistory));
+
     window.open(whatsappUrl, '_blank');
     showToast("Opening WhatsApp...", "fa-brands fa-whatsapp");
 }
@@ -698,6 +718,228 @@ function rotateHeroTitle() {
 
 setInterval(rotateHeroTitle, 5000);
 
+// --- Favorites ---
+function toggleFavorite(productId) {
+    const idx = favorites.indexOf(productId);
+    if (idx > -1) {
+        favorites.splice(idx, 1);
+        showToast('Removed from favorites', 'fa-heart-crack');
+    } else {
+        favorites.push(productId);
+        showToast('Added to favorites!', 'fa-heart');
+    }
+    localStorage.setItem('nk_favorites', JSON.stringify(favorites));
+    renderProducts();
+}
+
+// --- Mobile Search ---
+function openMobileSearch() {
+    const overlay = document.getElementById('mobileSearchOverlay');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('mobileSearchInput').focus(), 100);
+    renderMobileSearchResults('');
+}
+
+function closeMobileSearch() {
+    const overlay = document.getElementById('mobileSearchOverlay');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    document.getElementById('mobileSearchInput').value = '';
+}
+
+function renderMobileSearchResults(term) {
+    const container = document.getElementById('mobileSearchResults');
+    if (!term.trim()) {
+        // Show popular / recent
+        container.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--text-secondary);"><i class="fa-solid fa-magnifying-glass" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>Search for products by name</div>';
+        return;
+    }
+    const results = allProducts.filter(p =>
+        p.name.toLowerCase().includes(term.toLowerCase()) ||
+        p.english_name.toLowerCase().includes(term.toLowerCase()) ||
+        p.category.toLowerCase().includes(term.toLowerCase())
+    ).slice(0, 20);
+
+    if (results.length === 0) {
+        container.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--text-secondary);">No products found.</div>';
+        return;
+    }
+
+    container.innerHTML = results.map(p => `
+        <div class="mobile-search-item" onclick="closeMobileSearch(); handleProductClick(${p.id})">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/100x100/16161e/6c5ce7?text=${encodeURIComponent(p.english_name[0])}'">
+            <div class="mobile-search-item-info">
+                <div class="mobile-search-item-name">${p.name}</div>
+                <div class="mobile-search-item-meta">${p.category} • ${p.unit}</div>
+            </div>
+            <div class="mobile-search-item-price">₹${p.price}</div>
+        </div>
+    `).join('');
+}
+
+// --- Order History ---
+function openOrderHistory() {
+    const modal = document.getElementById('orderHistoryModal');
+    const overlay = document.getElementById('orderHistoryOverlay');
+    modal.classList.add('open');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    renderOrderHistory();
+}
+
+function closeOrderHistory() {
+    document.getElementById('orderHistoryModal').classList.remove('open');
+    document.getElementById('orderHistoryOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function renderOrderHistory() {
+    const container = document.getElementById('orderHistoryList');
+    if (orderHistory.length === 0) {
+        container.innerHTML = '<div class="empty-cart"><i class="fa-solid fa-receipt"></i><p>No orders yet. Place your first order!</p></div>';
+        return;
+    }
+    container.innerHTML = orderHistory.map(order => `
+        <div class="order-history-card">
+            <div class="order-card-header">
+                <div class="order-date"><i class="fa-solid fa-calendar"></i> ${order.date}</div>
+                <div class="order-total-badge">₹${order.total}</div>
+            </div>
+            <div class="order-items-list">
+                ${order.items.map(item => `
+                    <div class="order-item-row">
+                        <span>${item.name} (${item.unit}) x${item.quantity}</span>
+                        <span>₹${item.price * item.quantity}</span>
+                    </div>
+                `).join('')}
+            </div>
+            <button class="reorder-btn" onclick="reorder(${order.id})">
+                <i class="fa-solid fa-rotate-right"></i> Reorder
+            </button>
+        </div>
+    `).join('');
+}
+
+function reorder(orderId) {
+    const order = orderHistory.find(o => o.id === orderId);
+    if (!order) return;
+    order.items.forEach(item => {
+        const product = allProducts.find(p => p.id === item.id);
+        if (product) {
+            const existing = cart.find(c => c.id === item.id && c.packetSize === item.packetSize);
+            if (existing) {
+                existing.quantity += item.quantity;
+            } else {
+                cart.push({ ...product, quantity: item.quantity, price: item.price, unit: item.unit, packetSize: item.packetSize });
+            }
+        }
+    });
+    updateCartUI();
+    saveCartToStorage();
+    closeOrderHistory();
+    openCart();
+    showToast('Items added to cart!', 'fa-rotate-right');
+}
+
+// --- Voice Search (Tamil) ---
+function startVoiceSearch() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        showToast('Voice search not supported in this browser', 'fa-microphone-slash');
+        return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'ta-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    const btn = document.getElementById('voiceSearchBtn');
+    btn.classList.add('listening');
+    showToast('Listening... speak now', 'fa-microphone');
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('mobileSearchInput').value = transcript;
+        renderMobileSearchResults(transcript);
+        btn.classList.remove('listening');
+    };
+    recognition.onerror = () => {
+        btn.classList.remove('listening');
+        showToast('Could not understand. Try again.', 'fa-exclamation-circle');
+    };
+    recognition.onend = () => btn.classList.remove('listening');
+    recognition.start();
+}
+
+// --- PWA Install ---
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    // Show custom install banner after a delay
+    setTimeout(() => {
+        if (localStorage.getItem('nk_pwa_dismissed')) return;
+        showPWAInstallBanner();
+    }, 5000);
+});
+
+function showPWAInstallBanner() {
+    if (document.querySelector('.pwa-install-banner')) return;
+    const banner = document.createElement('div');
+    banner.className = 'pwa-install-banner';
+    banner.innerHTML = `
+        <img src="file.jpg" class="pwa-icon" alt="App Icon">
+        <div class="pwa-install-info">
+            <strong>Install Namma Kadai</strong>
+            <span>Add to home screen for quick access</span>
+        </div>
+        <button class="pwa-install-btn" onclick="installPWA()">Install</button>
+        <button class="pwa-dismiss-btn" onclick="dismissPWA()"><i class="fa-solid fa-xmark"></i></button>
+    `;
+    document.body.appendChild(banner);
+    setTimeout(() => banner.classList.add('show'), 100);
+}
+
+function installPWA() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(choice => {
+        if (choice.outcome === 'accepted') {
+            showToast('App installed successfully!', 'fa-mobile-screen');
+        }
+        deferredInstallPrompt = null;
+        dismissPWA();
+    });
+}
+
+function dismissPWA() {
+    const banner = document.querySelector('.pwa-install-banner');
+    if (banner) {
+        banner.classList.remove('show');
+        setTimeout(() => banner.remove(), 500);
+    }
+    localStorage.setItem('nk_pwa_dismissed', 'true');
+}
+
+// --- Setup Phase 1 Event Listeners ---
+function setupPhase1Events() {
+    // Mobile Search
+    document.getElementById('mobileSearchFab').addEventListener('click', openMobileSearch);
+    document.getElementById('closeMobileSearch').addEventListener('click', closeMobileSearch);
+    document.getElementById('mobileSearchInput').addEventListener('input', (e) => {
+        renderMobileSearchResults(e.target.value);
+    });
+
+    // Voice Search
+    document.getElementById('voiceSearchBtn').addEventListener('click', startVoiceSearch);
+
+    // Order History
+    document.getElementById('closeOrderHistory').addEventListener('click', closeOrderHistory);
+    document.getElementById('orderHistoryOverlay').addEventListener('click', closeOrderHistory);
+}
 
 // Start
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', () => {
+    init();
+    setupPhase1Events();
+});

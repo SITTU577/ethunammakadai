@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>இது நம்ம கடை - Ethu Namma Kadai | Premium Grocery Store</title>
     <meta name="description" content="Premium grocery shopping with farm-fresh vegetables, fruits, spices, oils, and daily needs delivered to your door.">
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6c5ce7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Namma Kadai">
+    <link rel="apple-touch-icon" href="file.jpg">
     <!-- Inter & Noto Sans Tamil Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +85,7 @@
         <!-- Categories -->
         <div class="category-filters" id="categoryFilters">
             <button class="filter-btn active" data-category="All"><i class="fa-solid fa-border-all"></i> அனைத்தும்</button>
+            <button class="filter-btn favorites-filter" data-category="Favorites"><i class="fa-solid fa-heart"></i> பிடித்தவை</button>
             <button class="filter-btn" data-category="Fresh Vegetables"><i class="fa-solid fa-carrot"></i> காய்கறிகள்</button>
             <button class="filter-btn" data-category="Leafy Vegetables"><i class="fa-solid fa-leaf"></i> கீரைகள்</button>
             <button class="filter-btn" data-category="Fruits"><i class="fa-solid fa-apple-whole"></i> பழங்கள்</button>
@@ -368,12 +376,68 @@
             <div class="footer-links">
                 <a href="javascript:void(0)" onclick="openAboutModal()"><i class="fa-solid fa-circle-info"></i> About Us</a>
                 <a href="javascript:void(0)" onclick="openContactModal()"><i class="fa-solid fa-phone"></i> Contact</a>
+                <a href="javascript:void(0)" onclick="openOrderHistory()"><i class="fa-solid fa-clock-rotate-left"></i> Orders</a>
                 <a href="javascript:void(0)" onclick="handleAdminLogin()"><i class="fa-solid fa-user-shield"></i> Admin Mode</a>
             </div>
             <p class="footer-copyright">© 2024 Ethu Namma Kadai. All rights reserved.</p>
         </div>
     </footer>
 
+    <!-- Mobile Search Overlay -->
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <div class="mobile-search-container">
+            <div class="mobile-search-header">
+                <h3>Search Products</h3>
+                <button class="close-btn" id="closeMobileSearch"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="mobile-search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="mobileSearchInput" placeholder="Search 350+ products...">
+                <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search"><i class="fa-solid fa-microphone"></i></button>
+            </div>
+            <div class="mobile-search-results" id="mobileSearchResults"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Search FAB -->
+    <button class="mobile-search-fab" id="mobileSearchFab">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918015223290" target="_blank" class="whatsapp-fab" id="whatsappFab" title="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with Kamal</span>
+    </a>
+
+    <!-- Order History Modal -->
+    <div class="packet-modal-overlay" id="orderHistoryOverlay"></div>
+    <div class="packet-modal" id="orderHistoryModal" style="max-height: 90vh;">
+        <div class="packet-modal-handle"></div>
+        <button class="close-btn packet-close" id="closeOrderHistory"><i class="fa-solid fa-xmark"></i></button>
+        <div class="packet-modal-content">
+            <div class="dashboard-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Order History</h2>
+            </div>
+            <div class="order-history-list" id="orderHistoryList">
+                <div class="empty-cart">
+                    <i class="fa-solid fa-receipt"></i>
+                    <p>No orders yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
 </body>
 </html>
