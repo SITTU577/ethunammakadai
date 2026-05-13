@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>இது நம்ம கடை - Ethu Namma Kadai | Premium Grocery Store</title>
+    <meta name="description" content="Premium grocery shopping with farm-fresh vegetables, fruits, spices, oils, and daily needs delivered to your door.">
+    <!-- Inter & Noto Sans Tamil Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar (iOS Ultra-Luxury) -->
+    <nav class="navbar-ios" id="mainNav">
+        <div class="nav-pill">
+            <div class="nav-glow"></div>
+            <div class="nav-inner">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-tamil">இது நம்ம கடை</span>
+                        <span class="logo-subtitle">by Mr Kamal</span>
+                    </div>
+                </div>
+                <div class="search-bar-ios" id="searchBar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search 350+ products...">
+                </div>
+                <div class="nav-right">
+                    <div class="cart-icon-ios" id="cartToggle">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-badge-ios" id="cartBadge">0</span>
+                    </div>
+                    <img src="file.jpg" alt="Shop Owner" class="owner-avatar" title="Admin">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> Premium Quality</div>
+            <h1 id="heroTitle">Freshness delivered<br>to your door.</h1>
+            <p>Shop from 175+ varieties of farm-fresh vegetables, seasonal fruits, premium spices, oils & daily essentials.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">175+</span>
+                    <span class="stat-label">Products</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Fresh</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Categories -->
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="All"><i class="fa-solid fa-border-all"></i> அனைத்தும்</button>
+            <button class="filter-btn" data-category="Fresh Vegetables"><i class="fa-solid fa-carrot"></i> காய்கறிகள்</button>
+            <button class="filter-btn" data-category="Leafy Vegetables"><i class="fa-solid fa-leaf"></i> கீரைகள்</button>
+            <button class="filter-btn" data-category="Fruits"><i class="fa-solid fa-apple-whole"></i> பழங்கள்</button>
+            <button class="filter-btn" data-category="Rice & Grains"><i class="fa-solid fa-wheat-awn"></i> அரிசி & தானியங்கள்</button>
+            <button class="filter-btn" data-category="Dals & Pulses"><i class="fa-solid fa-seedling"></i> பருப்பு வகைகள்</button>
+            <button class="filter-btn" data-category="Cooking Oils"><i class="fa-solid fa-bottle-droplet"></i> எண்ணெய்</button>
+            <button class="filter-btn" data-category="Spices & Masala"><i class="fa-solid fa-pepper-hot"></i> மசாலா</button>
+            <button class="filter-btn" data-category="Essentials"><i class="fa-solid fa-jar"></i> அத்தியாவசியம்</button>
+            <button class="filter-btn" data-category="Dairy"><i class="fa-solid fa-cow"></i> பால் பொருட்கள்</button>
+            <button class="filter-btn" data-category="Beverages - Tea & Coffee"><i class="fa-solid fa-mug-hot"></i> பானங்கள்</button>
+            <button class="filter-btn" data-category="Cool Drinks & Juices"><i class="fa-solid fa-glass-water"></i> குளிர்பானங்கள்</button>
+            <button class="filter-btn" data-category="Ice Cream"><i class="fa-solid fa-ice-cream"></i> ஐஸ் க்ரீம்</button>
+            <button class="filter-btn" data-category="Snacks & Biscuits"><i class="fa-solid fa-cookie-bite"></i> சிற்றுண்டிகள்</button>
+            <button class="filter-btn" data-category="Instant Foods & Noodles"><i class="fa-solid fa-bowl-food"></i> இன்ஸ்டன்ட் உணவுகள்</button>
+            <button class="filter-btn" data-category="Atta & Flour"><i class="fa-solid fa-bread-slice"></i> மாவு வகைகள்</button>
+            <button class="filter-btn" data-category="Toothpaste"><i class="fa-solid fa-tooth"></i> பேஸ்ட்</button>
+            <button class="filter-btn" data-category="Soaps & Body Wash"><i class="fa-solid fa-pump-soap"></i> சோப்பு & பாடி வாஷ்</button>
+            <button class="filter-btn" data-category="Shampoo"><i class="fa-solid fa-shower"></i> ஷாம்பு</button>
+            <button class="filter-btn" data-category="Hair Oil"><i class="fa-solid fa-bottle-water"></i> கூந்தல் எண்ணெய்</button>
+            <button class="filter-btn" data-category="Cleaning Products"><i class="fa-solid fa-spray-can-sparkles"></i> சுத்தம்</button>
+            <button class="filter-btn" data-category="Pickles & Pastes"><i class="fa-solid fa-jar"></i> ஊறுகாய் & பேஸ்ட்</button>
+            <button class="filter-btn" data-category="Dry Fruits"><i class="fa-solid fa-plate-wheat"></i> உலர் பழங்கள்</button>
+        </div>
+
+        <!-- Product Count -->
+        <div class="section-header">
+            <h2 class="section-title" id="sectionTitle">All Products</h2>
+            <span class="product-count" id="productCount">175 items</span>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="loading" id="loadingIndicator">
+            <div class="spinner"></div>
+            <p>Loading fresh products...</p>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Toast notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Slide-over Cart -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div>
+                <h2>Your Bag</h2>
+                <span class="cart-item-count" id="cartItemCount">0 items</span>
+            </div>
+            <button class="close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+            <div class="empty-cart">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>Your bag is empty.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="form-group" style="margin-bottom: 16px;">
+                <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; display: block;">Delivery Location / Address</label>
+                <textarea id="deliveryAddress" class="custom-input" placeholder="Enter your full address..." style="width: 100%; height: 60px; resize: none; font-size: 0.85rem; padding: 10px;"></textarea>
+            </div>
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotalValue">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="placeOrder()"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</button>
+        </div>
+    </aside>
+
+    <!-- Packet Selection Modal -->
+    <div class="packet-modal-overlay" id="packetModalOverlay"></div>
+    <!-- Admin Modal -->
+    <div class="packet-modal-overlay" id="adminModalOverlay"></div>
+    <div class="packet-modal" id="adminModal" style="max-height: 95vh;">
+        <div class="packet-modal-handle"></div>
+        <button class="close-btn packet-close" id="closeAdminBtn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="packet-modal-content">
+            <h2 id="adminModalTitle" style="margin-bottom: 20px;">Add New Product</h2>
+            <form id="adminForm" class="admin-form">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="adminCategory" required class="custom-select" style="width:100%; -webkit-appearance:auto;">
+                        <option value="Fresh Vegetables">Fresh Vegetables</option>
+                        <option value="Leafy Vegetables">Leafy Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Rice & Grains">Rice & Grains</option>
+                        <option value="Dals & Pulses">Dals & Pulses</option>
+                        <option value="Cooking Oils">Cooking Oils</option>
+                        <option value="Spices & Masala">Spices & Masala</option>
+                        <option value="Essentials">Essentials</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Beverages - Tea & Coffee">Beverages - Tea & Coffee</option>
+                        <option value="Cool Drinks & Juices">Cool Drinks & Juices</option>
+                        <option value="Ice Cream">Ice Cream</option>
+                        <option value="Snacks & Biscuits">Snacks & Biscuits</option>
+                        <option value="Instant Foods & Noodles">Instant Foods & Noodles</option>
+                        <option value="Atta & Flour">Atta & Flour</option>
+                        <option value="Toothpaste">Toothpaste</option>
+                        <option value="Soaps & Body Wash">Soaps & Body Wash</option>
+                        <option value="Shampoo">Shampoo</option>
+                        <option value="Hair Oil">Hair Oil</option>
+                        <option value="Cleaning Products">Cleaning Products</option>
+                        <option value="Pickles & Pastes">Pickles & Pastes</option>
+                        <option value="Dry Fruits">Dry Fruits</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name (Tamil)</label>
+                        <input type="text" id="adminNameTa" required placeholder="எ.கா: தக்காளி" class="custom-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Name (English)</label>
+                        <input type="text" id="adminNameEn" required placeholder="e.g: Tomato" class="custom-input">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Base Price (₹)</label>
+                        <input type="number" id="adminPrice" required placeholder="40" class="custom-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Base Unit</label>
+                        <input type="text" id="adminUnit" required placeholder="1kg" class="custom-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Image Source (Path or URL)</label>
+                    <input type="text" id="adminImage" required placeholder="images/tomato.jpg" class="custom-input">
+                </div>
+                <div class="form-group">
+                    <label>Unit Type</label>
+                    <select id="adminCustomType" class="custom-select" style="width:100%; -webkit-appearance:auto;">
+                        <option value="piece">Piece / Packet</option>
+                        <option value="weight">Weight (kg/g)</option>
+                        <option value="liquid">Liquid (L/ml)</option>
+                        <option value="cut">Bunch (கட்டு)</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:12px; margin-top:20px;">
+                    <button type="submit" class="checkout-btn" style="flex:2;">Save Product</button>
+                    <button type="button" id="adminDownloadBtn" class="checkout-btn" style="flex:1; background:var(--surface-hover); color:var(--text-secondary); border:1px solid var(--border-color);">Export JSON</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Packet Selection Modal -->
+    <div class="packet-modal-overlay" id="packetModalOverlay"></div>
+    <div class="packet-modal" id="packetModal">
+        <div class="packet-modal-handle"></div>
+        <button class="close-btn packet-close" id="closePacketBtn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="packet-modal-content">
+            <div class="modal-product-header">
+                <img id="modalProductImage" src="" alt="Product" class="packet-modal-image">
+                <div class="modal-product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p class="modal-product-category" id="modalProductCategory"></p>
+                    <div class="modal-base-price" id="modalBasePrice"></div>
+                </div>
+            </div>
+            <div class="modal-divider"></div>
+            <p class="modal-section-label"><i class="fa-solid fa-box"></i> Select Quantity</p>
+            <div class="packet-options" id="packetOptions">
+                <!-- Packet options will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div class="packet-modal-overlay" id="dashboardModalOverlay"></div>
+    <div class="packet-modal" id="dashboardModal" style="width: 100%; max-width: 800px; max-height: 95vh; margin: auto;">
+        <div class="packet-modal-handle"></div>
+        <button class="close-btn packet-close" id="closeDashboardBtn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="packet-modal-content">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <div class="dashboard-actions">
+                    <button class="add-to-cart-btn" onclick="openAdminModal()" style="border-radius: 8px; width: auto; padding: 0 16px; height: 40px; font-size: 0.9rem;">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                    <button class="close-btn" onclick="logoutAdmin()" title="Logout" style="background: rgba(255,0,0,0.1); color: #ff4757; border: none; width: auto; padding: 0 12px; height: 40px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-power-off"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-search">
+                <input type="text" id="dashboardSearch" placeholder="Search products to manage..." class="custom-input">
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="dashTotalCount">0</span>
+                    <span class="stat-label">Total Products</span>
+                </div>
+                <div class="stat-divider"></div>
+                <button id="dashDownloadBtn" class="filter-btn">
+                    <i class="fa-solid fa-file-export"></i> Export JSON
+                </button>
+            </div>
+
+            <div class="dashboard-list" id="dashboardList">
+                <!-- Admin product list will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="packet-modal-overlay" id="aboutModalOverlay"></div>
+    <div class="packet-modal" id="aboutModal">
+        <div class="packet-modal-handle"></div>
+        <button class="close-btn packet-close" id="closeAboutBtn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="packet-modal-content" style="text-align: center;">
+            <div class="developer-profile">
+                <img src="images/developer.png" alt="Developer" class="dev-img">
+                <h2>M Dhinesh Kumar</h2>
+                <p class="dev-title">Full Stack Developer</p>
+                <div class="modal-divider"></div>
+                <div class="dev-contact">
+                    <p><i class="fa-solid fa-phone"></i> 9629108081</p>
+                    <p><i class="fa-solid fa-envelope"></i> mdinesh55588@gmail.com</p>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 20px;">Designed & Developed with ❤️ for Ethu Namma Kadai</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="packet-modal-overlay" id="contactModalOverlay"></div>
+    <div class="packet-modal" id="contactModal">
+        <div class="packet-modal-handle"></div>
+        <button class="close-btn packet-close" id="closeContactBtn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="packet-modal-content" style="text-align: center;">
+            <div class="developer-profile">
+                <div class="icon-circle" style="width: 80px; height: 80px; background: rgba(108, 92, 231, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fa-solid fa-user-tie" style="font-size: 2.5rem; color: var(--accent-color);"></i>
+                </div>
+                <h2>Mr. Kamal</h2>
+                <p class="dev-title">Shop Owner</p>
+                <div class="modal-divider"></div>
+                <div class="dev-contact">
+                    <p><i class="fa-solid fa-phone"></i> 80152 23290</p>
+                    <p><i class="fa-brands fa-whatsapp"></i> 80152 23290</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Makudanchavadi Road, Mamarathukadu</p>
+                </div>
+                <a href="https://wa.me/8015223290" target="_blank" class="checkout-btn" style="margin-top: 24px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;">
+                    <i class="fa-brands fa-whatsapp"></i> Chat with Kamal
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fa-solid fa-store"></i> இது நம்ம கடை - Ethu Namma Kadai <br>
+                <span style="font-size: 0.9rem; font-weight: 500; opacity: 0.8;">by Mr Kamal</span>
+            </div>
+            <p class="footer-tagline">Makudanchavadi Road, Mamarathukadu</p>
+            <div class="footer-links">
+                <a href="javascript:void(0)" onclick="openAboutModal()"><i class="fa-solid fa-circle-info"></i> About Us</a>
+                <a href="javascript:void(0)" onclick="openContactModal()"><i class="fa-solid fa-phone"></i> Contact</a>
+                <a href="javascript:void(0)" onclick="handleAdminLogin()"><i class="fa-solid fa-user-shield"></i> Admin Mode</a>
+            </div>
+            <p class="footer-copyright">© 2024 Ethu Namma Kadai. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

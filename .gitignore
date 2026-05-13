@@ -1,0 +1,10 @@
+node_modules/
+.snapshots/
+implementation_plan.md
+package.json
+package-lock.json
+generate_products.js
+generate_products.py
+download_google_images.js
+fix_images.js
+use_local_images.js
