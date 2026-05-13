@@ -422,7 +422,7 @@ function placeOrder() {
         return;
     }
 
-    const phoneNumber = "8015223290";
+    const phoneNumber = "918015223290";
     let message = `Hello Mr Kamal, I want to order:\n\n`;
     
     cart.forEach((item, index) => {
